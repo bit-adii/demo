@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Emilio Beaufort — Management Console</title>
+  <meta name="description" content="Internal management console for Emilio Beaufort Pvt. Ltd." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="dashboard.css" />
+</head>
+<body>
+
+  <!-- ============================
+       SIDEBAR
+  ============================= -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-logo">
+        <span class="sbl-eb">EB</span>
+        <div class="sbl-text">
+          <span class="sbl-brand">Emilio Beaufort</span>
+          <span class="sbl-sub">Management Console</span>
+        </div>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <div class="sidebar-nav-group">
+        <span class="sidebar-nav-label">Main</span>
+        <a href="#" class="sidebar-nav-item active" id="nav-dashboard">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+          Dashboard
+        </a>
+        <a href="#" class="sidebar-nav-item" id="nav-products">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
+          Products
+        </a>
+        <a href="#" class="sidebar-nav-item" id="nav-orders">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+          Orders
+        </a>
+        <a href="#" class="sidebar-nav-item" id="nav-clients">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
+          Clients
+        </a>
+        <a href="#" class="sidebar-nav-item" id="nav-analytics">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          Analytics
+        </a>
+      </div>
+
+      <div class="sidebar-nav-group">
+        <span class="sidebar-nav-label">System</span>
+        <a href="#" class="sidebar-nav-item" id="nav-settings">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
+          Settings
+        </a>
+        <a href="index.html" class="sidebar-nav-item" id="nav-viewsite">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          View Site
+        </a>
+      </div>
+    </nav>
+
+    <div class="sidebar-user">
+      <div class="sidebar-user-avatar">EB</div>
+      <div class="sidebar-user-info">
+        <span class="sidebar-user-name">Admin</span>
+        <span class="sidebar-user-role">Brand Manager</span>
+      </div>
+      <button class="sidebar-user-more" aria-label="More options">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg>
+      </button>
+    </div>
+  </aside>
+
+  <!-- ============================
+       MAIN CONTENT
+  ============================= -->
+  <main class="dash-main">
+
+    <!-- Top Bar -->
+    <header class="dash-topbar">
+      <div class="dash-topbar-left">
+        <h1 class="dash-title">Dashboard</h1>
+        <p class="dash-subtitle" id="dash-date">Welcome back — <span id="today-date">Loading…</span></p>
+      </div>
+      <div class="dash-topbar-right">
+        <div class="dash-search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+          <input type="text" placeholder="Search products, orders…" id="dash-search-input" />
+        </div>
+        <button class="dash-notif" aria-label="Notifications" id="dash-notif-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg>
+          <span class="notif-dot"></span>
+        </button>
+        <a href="index.html" class="dash-view-site-btn">↗ View Site</a>
+      </div>
+    </header>
+
+    <!-- KPI Cards -->
+    <section class="kpi-grid">
+      <div class="kpi-card" id="kpi-products">
+        <div class="kpi-header">
+          <span class="kpi-label">Total Products</span>
+          <div class="kpi-icon kpi-icon-blue">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
+          </div>
+        </div>
+        <div class="kpi-value" data-count="6">0</div>
+        <div class="kpi-change positive">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="18 15 12 9 6 15"/></svg>
+          2 new this quarter
+        </div>
+      </div>
+      <div class="kpi-card" id="kpi-orders">
+        <div class="kpi-header">
+          <span class="kpi-label">Active Orders</span>
+          <div class="kpi-icon kpi-icon-amber">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+          </div>
+        </div>
+        <div class="kpi-value" data-count="124">0</div>
+        <div class="kpi-change positive">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="18 15 12 9 6 15"/></svg>
+          18% vs last month
+        </div>
+      </div>
+      <div class="kpi-card kpi-card-accent" id="kpi-revenue">
+        <div class="kpi-header">
+          <span class="kpi-label">Revenue (Apr)</span>
+          <div class="kpi-icon kpi-icon-white">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>
+          </div>
+        </div>
+        <div class="kpi-value">₹8.4L</div>
+        <div class="kpi-change positive light">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="18 15 12 9 6 15"/></svg>
+          32% vs last month
+        </div>
+      </div>
+      <div class="kpi-card" id="kpi-avg">
+        <div class="kpi-header">
+          <span class="kpi-label">Avg. Order Value</span>
+          <div class="kpi-icon kpi-icon-green">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+          </div>
+        </div>
+        <div class="kpi-value">₹9,200</div>
+        <div class="kpi-change positive">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="18 15 12 9 6 15"/></svg>
+          12% improvement
+        </div>
+      </div>
+    </section>
+
+    <!-- Content Grid -->
+    <div class="dash-content-grid">
+
+      <!-- LEFT: Product Catalogue -->
+      <section class="dash-panel catalogue-panel">
+        <div class="panel-header">
+          <h2 class="panel-title">Product Catalogue</h2>
+          <button class="btn-add-product" id="btn-add-product">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            Add Product
+          </button>
+        </div>
+
+        <!-- Tabs -->
+        <div class="catalogue-tabs">
+          <button class="cat-tab active" data-filter="all" id="tab-all">All (6)</button>
+          <button class="cat-tab" data-filter="active" id="tab-active">Active</button>
+          <button class="cat-tab" data-filter="low" id="tab-low">Out of Stock</button>
+        </div>
+
+        <!-- Table -->
+        <div class="catalogue-table-wrap">
+          <table class="catalogue-table" id="catalogue-table">
+            <thead>
+              <tr>
+                <th>Product</th>
+                <th>Type</th>
+                <th>SKUs</th>
+                <th>Stock</th>
+                <th>Revenue</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="catalogue-tbody">
+              <!-- Rows injected by JS -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- RIGHT: Charts -->
+      <div class="dash-charts-col">
+
+        <!-- Revenue Chart -->
+        <section class="dash-panel chart-panel">
+          <div class="panel-header">
+            <h2 class="panel-title">Revenue — 2026</h2>
+            <div class="chart-period-tabs">
+              <button class="period-tab active" id="pt-ytd">YTD</button>
+              <button class="period-tab" id="pt-6m">6M</button>
+              <button class="period-tab" id="pt-3m">3M</button>
+            </div>
+          </div>
+          <div class="revenue-chart-wrap">
+            <canvas id="revenue-chart"></canvas>
+          </div>
+        </section>
+
+        <!-- Product Mix -->
+        <section class="dash-panel chart-panel donut-panel">
+          <div class="panel-header">
+            <h2 class="panel-title">Product Mix</h2>
+            <span class="panel-period">This Month</span>
+          </div>
+          <div class="donut-chart-wrap">
+            <canvas id="donut-chart"></canvas>
+            <div class="donut-center-label">
+              <span class="dcl-value">₹8.4L</span>
+              <span class="dcl-sub">Total Rev.</span>
+            </div>
+          </div>
+          <div class="donut-legend" id="donut-legend">
+            <!-- injected by JS -->
+          </div>
+        </section>
+
+      </div><!-- /dash-charts-col -->
+
+    </div><!-- /dash-content-grid -->
+
+    <!-- Recent Activity -->
+    <section class="dash-panel activity-panel">
+      <div class="panel-header">
+        <h2 class="panel-title">Recent Orders</h2>
+        <button class="btn-text-link" id="btn-view-all">View All</button>
+      </div>
+      <div class="activity-table-wrap">
+        <table class="activity-table" id="activity-table">
+          <thead>
+            <tr>
+              <th>Order ID</th>
+              <th>Customer</th>
+              <th>Product</th>
+              <th>Amount</th>
+              <th>Date</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="activity-tbody">
+            <!-- JS injected -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Add Product Modal -->
+  <div class="dash-modal-overlay" id="dash-modal-overlay">
+    <div class="dash-modal" id="dash-modal">
+      <div class="dash-modal-header">
+        <h3>Add New Product</h3>
+        <button class="dash-modal-close" id="dash-modal-close" aria-label="Close">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="dash-modal-body">
+        <div class="form-group">
+          <label for="new-product-name">Product Name</label>
+          <input type="text" id="new-product-name" placeholder="e.g. Signature Weft" />
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="new-product-type">Type</label>
+            <select id="new-product-type">
+              <option>Weft</option>
+              <option>Adhesive</option>
+              <option>Keratin</option>
+              <option>Pre-Bond</option>
+              <option>Halo</option>
+              <option>Clip-In</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="new-product-skus">SKUs</label>
+            <input type="number" id="new-product-skus" placeholder="e.g. 48" />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="new-product-stock">Stock Status</label>
+            <select id="new-product-stock">
+              <option>In Stock</option>
+              <option>Low Stock</option>
+              <option>Out of Stock</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="new-product-revenue">Revenue (₹L)</label>
+            <input type="text" id="new-product-revenue" placeholder="e.g. 2.8" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="new-product-texture">Texture / Description</label>
+          <input type="text" id="new-product-texture" placeholder="e.g. Silk Straight · Body Wave" />
+        </div>
+      </div>
+      <div class="dash-modal-footer">
+        <button class="btn-cancel" id="btn-modal-cancel">Cancel</button>
+        <button class="btn-save" id="btn-modal-save">Save Product</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="dashboard.js"></script>
+</body>
+</html>
